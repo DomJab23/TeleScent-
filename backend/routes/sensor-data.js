@@ -112,7 +112,7 @@ function broadcastSse(dataEntry) {
     try {
       clientRes.write(`event: sensor\n`);
       clientRes.write(`data: ${payload}\n\n`);
-    } catch (_) { /* ignore per-client errors */ }
+    } catch (_) {}
   }
 }
 

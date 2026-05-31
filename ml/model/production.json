@@ -1,9 +1,7 @@
 {
   "kind": "sklearn",
   "model_name": "random_forest",
-  "cv_macro_f1": 0.8257805687303348,
-  "sklearn_fallback": "random_forest",
-  "sklearn_fallback_cv_macro_f1": 0.8257805687303348,
+  "cv_macro_f1": 0.8324183599380446,
   "classes": [
     "no_scent",
     "peppermint",

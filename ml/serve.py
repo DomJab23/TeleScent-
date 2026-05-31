@@ -82,8 +82,6 @@ class _TorchBackend:
 
 
 def _build_scentnet(arch):
-    # The trained class wraps an nn.Sequential in self.net, so state_dict
-    # keys are prefixed `net.*`. Mirror that for load_state_dict to succeed.
     import torch.nn as nn
     in_dim = arch["in_dim"]
     n_classes = arch["n_classes"]

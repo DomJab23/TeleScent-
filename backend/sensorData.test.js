@@ -1,4 +1,3 @@
-// Mock the prediction service BEFORE requiring the app
 jest.mock('./services/predictionService', () => ({
   makePrediction: jest.fn().mockResolvedValue({
     scent: 'lavender',
@@ -17,7 +16,6 @@ const request = require('supertest');
 const app = require('./server');
 const { sensorDataStore, predictionStore } = require('./services/dataStore');
 
-// Helper to reset in-memory stores
 function resetStores() {
   Object.keys(sensorDataStore).forEach((k) => delete sensorDataStore[k]);
   Object.keys(predictionStore).forEach((k) => delete predictionStore[k]);
@@ -44,7 +42,6 @@ describe('Sensor Data routes', () => {
   });
 
   test('POST /api/sensor-data stores reading and trims to 100', async () => {
-    // Add 101 readings
     for (let i = 0; i < 101; i++) {
       await request(app)
         .post('/api/sensor-data')
@@ -58,7 +55,6 @@ describe('Sensor Data routes', () => {
 
     expect(sensorDataStore['dev1']).toBeDefined();
     expect(sensorDataStore['dev1'].length).toBe(100);
-    // First entry should be the second inserted (0 trimmed)
     expect(sensorDataStore['dev1'][0].temperature).toBe(1);
   });
 
@@ -83,7 +79,6 @@ describe('Sensor Data routes', () => {
       .expect(200);
 
     expect(res.body.data.length).toBe(5);
-    // latest entries preserved
     expect(res.body.data[4].temperature).toBe(9);
   });
 

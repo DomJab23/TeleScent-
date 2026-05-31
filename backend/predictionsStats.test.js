@@ -2,7 +2,6 @@ const request = require('supertest');
 const app = require('./server');
 const { predictionStore, sensorDataStore } = require('./services/dataStore');
 
-// Helper to reset in-memory stores
 function resetStores() {
   Object.keys(sensorDataStore).forEach((k) => delete sensorDataStore[k]);
   Object.keys(predictionStore).forEach((k) => delete predictionStore[k]);

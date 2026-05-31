@@ -259,7 +259,19 @@ export default function SensorData() {
             border: `1px solid ${theme.palette.divider}`,
           }}
         >
-          <Typography variant="overline" color="text.secondary">Live sensors</Typography>
+          <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
+            <Typography variant="overline" color="text.secondary">Live sensors</Typography>
+            {updatedAt && (
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ fontVariantNumeric: 'tabular-nums' }}
+                title={new Date(updatedAt).toLocaleString()}
+              >
+                last signal {timeAgo(updatedAt)} · {new Date(updatedAt).toLocaleTimeString()}
+              </Typography>
+            )}
+          </Box>
           <Divider sx={{ my: 1 }} />
           <Box
             sx={{

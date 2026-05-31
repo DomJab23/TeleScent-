@@ -37,7 +37,6 @@ describe('Auth routes', () => {
   });
 
   test('login: with email returns token', async () => {
-    // ensure user exists
     await request(app)
       .post('/api/auth/register')
       .send({ username: 'login1', email: 'login@test.com', password: 'pass123' });
@@ -52,7 +51,6 @@ describe('Auth routes', () => {
   });
 
   test('login: wrong password returns 401', async () => {
-    // ensure user exists
     await request(app)
       .post('/api/auth/register')
       .send({ username: 'wrong1', email: 'wrong@test.com', password: 'pass123' });

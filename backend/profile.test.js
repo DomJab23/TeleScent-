@@ -10,13 +10,11 @@ describe('Auth profile routes', () => {
   beforeAll(async () => {
     await sequelize.sync({ force: true });
 
-    // register user
     await request(app)
       .post('/api/auth/register')
       .send({ username: 'profileUser', email: 'profile@test.com', password: 'pass123', firstName: 'Old', lastName: 'Name' })
       .expect(201);
 
-    // login to get token
     const res = await request(app)
       .post('/api/auth/login')
       .send({ email: 'profile@test.com', password: 'pass123' })

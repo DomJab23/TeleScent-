@@ -16,5 +16,5 @@ module.exports = {
   coverageReporters: ['text', 'text-summary', 'html', 'lcov', 'json'],
   testPathIgnorePatterns: ['/node_modules/'],
   moduleFileExtensions: ['js', 'json'],
-  maxWorkers: 1, // Run tests sequentially to avoid database conflicts
+  maxWorkers: 1,
 };

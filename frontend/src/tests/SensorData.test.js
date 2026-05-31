@@ -3,7 +3,6 @@ import { render, screen, waitFor } from '@testing-library/react';
 import SensorData from '../pages/SensorData';
 import '@testing-library/jest-dom';
 
-// Mock apiClient
 jest.mock('../config/apiConfig', () => {
   return {
     apiClient: {
@@ -12,7 +11,6 @@ jest.mock('../config/apiConfig', () => {
   };
 });
 
-// Mock EventSource to avoid real SSE connections
 class MockEventSource {
   constructor() {
     this.close = jest.fn();

@@ -79,7 +79,6 @@ def holdout_test_sessions(ds: Dataset,
         if cls_sessions.empty:
             continue
         target = max(1, int(round(cls_sessions.sum() * target_frac)))
-        # Tiebreaker prefers the smaller session so the test set can't dominate train.
         ranked = sorted(cls_sessions.items(),
                         key=lambda kv: (abs(kv[1] - target), kv[1], kv[0]))
         test_sessions.append(ranked[0][0])

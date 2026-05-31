@@ -213,7 +213,19 @@ export default function Dashboard() {
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Paper elevation={0} sx={cardSx}>
-            <Typography variant="overline" color="text.secondary">Live sensors</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
+              <Typography variant="overline" color="text.secondary">Live sensors</Typography>
+              {updatedAt && (
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontVariantNumeric: 'tabular-nums' }}
+                  title={new Date(updatedAt).toLocaleString()}
+                >
+                  {timeAgo(updatedAt)} · {new Date(updatedAt).toLocaleTimeString()}
+                </Typography>
+              )}
+            </Box>
             {reading ? (
               <Box sx={{ mt: 1.5 }}>
                 <SensorRow label="Gas" value={reading.gas} unit="kΩ" />

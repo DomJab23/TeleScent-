@@ -37,7 +37,6 @@ describe('NavBar', () => {
     const accountBtn = screen.getByRole('button', { name: /logout/i });
     fireEvent.click(accountBtn);
 
-    // Confirm dialog
     const confirmBtn = await screen.findByRole('button', { name: /logout/i });
     fireEvent.click(confirmBtn);
 

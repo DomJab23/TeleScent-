@@ -36,20 +36,18 @@ def _canonicalise(df: pd.DataFrame) -> pd.DataFrame:
 class ScentFeatureBuilder(BaseEstimator, TransformerMixin):
     OUT_COLS = [
         "VOC_multichannel", "NO2", "Ethanol", "CoH2", "VocRaw", "NoxRaw",
-        # Temperature/Humidity excluded as raw features: near-constant within
-        # a session, so the model would learn session identity. GasResist
-        # stays — it responds to VOC exposure within a session.
         "GasResist",
         "voc_ratio", "ethanol_voc_ratio", "voc_balance",
         "nox_intensity", "nox_balance",
         "voc_no2_interaction", "ethanol_no2_ratio", "co_voc_ratio",
         "total_voc_intensity", "chemical_diversity", "gas_dominance",
         "vocraw_log", "noxraw_log",
-        # Env interactions only mix env with a gas channel, never env alone.
         "gas_temp_ratio", "gas_humidity_ratio",
         "voc_humidity_corrected", "voc_temp_corrected",
         "humidity_voc_interaction", "ethanol_humidity_ratio",
         "gasresist_log",
+        "vocraw_noxraw_diff", "vocraw_noxraw_log_ratio",
+        "raw_calib_voc_disagreement", "raw_calib_nox_disagreement",
     ]
 
     def fit(self, X, y=None):
@@ -91,6 +89,15 @@ class ScentFeatureBuilder(BaseEstimator, TransformerMixin):
         out["humidity_voc_interaction"] = rh * c["VOC_multichannel"] / 1000
         out["ethanol_humidity_ratio"]   = c["Ethanol"] / (rh + eps)
         out["gasresist_log"] = np.log1p(c["GasResist"].clip(lower=0))
+
+        vocraw = c["VocRaw"].clip(lower=0)
+        noxraw = c["NoxRaw"].clip(lower=0)
+        out["vocraw_noxraw_diff"]      = vocraw - noxraw
+        out["vocraw_noxraw_log_ratio"] = np.log((vocraw + eps) / (noxraw + eps))
+        out["raw_calib_voc_disagreement"] = np.log((vocraw + eps) /
+                                                   (c["VOC_multichannel"].clip(lower=0) + eps))
+        out["raw_calib_nox_disagreement"] = np.log((noxraw + eps) /
+                                                   (c["NO2"].clip(lower=0) + eps))
 
         out = out.replace([np.inf, -np.inf], np.nan)
         return out[self.OUT_COLS]
